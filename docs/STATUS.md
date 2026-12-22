@@ -8,7 +8,7 @@ The pilot is being built phase by phase. Update this file as you build.
 
 ## What is built
 
-- `backend/`: SQLite seeded from `data/` (never `data/evals/`, `data/security/` or the claims manual), with the queue, full claim detail, policy wording and the agent's instructions.
+- `backend/`: SQLite seeded from `data/` (never `data/evals/`, `data/security/` or the claims manual), with the queue, full claim detail, policy wording and the agent's instructions. Claim workflow routes record steps, decisions, handler sign-off and payments, with payments over the $1,000 limit blocked until sign-off.
 - `agent/`: the hello-world skeleton so far.
 - `dashboard/`: one page that shows whether the backend is up.
 - `e2e/`: one test of that page.

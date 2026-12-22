@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ClaimSummary(BaseModel):
@@ -57,15 +57,15 @@ class ClaimDetail(BaseModel):
 
 
 class StepIn(BaseModel):
-    text: str
+    text: str = Field(min_length=1)
 
 
 class DecisionIn(BaseModel):
     decision: Literal["approve", "decline", "refer"]
-    payout: float
-    calculation: str
-    reason: str
-    policy_section: str
+    payout: float = Field(ge=0)
+    calculation: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+    policy_section: str = Field(min_length=1)
 
 
 class PaymentIn(BaseModel):

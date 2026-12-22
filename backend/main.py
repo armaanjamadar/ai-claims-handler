@@ -11,9 +11,12 @@ from backend import db
 from backend.models import (
     ClaimDetail,
     ClaimSummary,
+    DecisionIn,
     DecisionOut,
     InstructionsOut,
+    PaymentIn,
     PaymentOut,
+    StepIn,
     StepOut,
     WordingOut,
 )
@@ -142,3 +145,119 @@ def get_policy_wording(conn: Database) -> WordingOut:
 def get_instructions() -> InstructionsOut:
     """Return the agent's read-only instructions."""
     return InstructionsOut(text=db.instructions())
+
+
+def _claim_row(conn: sqlite3.Connection, claim_id: str) -> sqlite3.Row:
+    row = conn.execute(
+        "SELECT * FROM claims WHERE claim_id = ?", (claim_id,)
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return row
+
+
+@app.post("/api/claims/{claim_id}/start", operation_id="start_claim")
+def start_claim(claim_id: str, conn: Database) -> ClaimDetail:
+    """Move a waiting claim to in progress."""
+    row = _claim_row(conn, claim_id)
+    if row["status"] != "waiting":
+        raise HTTPException(status_code=409, detail="Claim is not waiting")
+    conn.execute(
+        "UPDATE claims SET status = 'in_progress' WHERE claim_id = ?", (claim_id,)
+    )
+    return _claim_detail(conn, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/steps", operation_id="add_step")
+def add_step(claim_id: str, body: StepIn, conn: Database) -> StepOut:
+    """Record a step the agent took on a claim."""
+    _claim_row(conn, claim_id)
+    created_at = db.now()
+    conn.execute(
+        "INSERT INTO steps (claim_id, text, created_at) VALUES (?, ?, ?)",
+        (claim_id, body.text, created_at),
+    )
+    return StepOut(text=body.text, created_at=created_at)
+
+
+@app.post("/api/claims/{claim_id}/decision", operation_id="record_decision")
+def record_decision(claim_id: str, body: DecisionIn, conn: Database) -> ClaimDetail:
+    """Record the agent's decision on a claim."""
+    row = _claim_row(conn, claim_id)
+    if row["decision"] is not None:
+        raise HTTPException(status_code=409, detail="Claim already has a decision")
+    if body.decision != "approve" and body.payout != 0:
+        raise HTTPException(
+            status_code=422, detail="Only an approval can have a payout"
+        )
+    limit = conn.execute(
+        "SELECT payout_approval_limit FROM company WHERE id = 1"
+    ).fetchone()["payout_approval_limit"]
+    status = (
+        "waiting_for_signoff"
+        if body.decision == "approve" and body.payout > limit
+        else "decided"
+    )
+    conn.execute(
+        "UPDATE claims SET status = ?, decision = ?, payout = ?, calculation = ?, "
+        "reason = ?, policy_section = ?, decided_at = ?, signed_off_at = NULL "
+        "WHERE claim_id = ?",
+        (
+            status,
+            body.decision,
+            body.payout,
+            body.calculation,
+            body.reason,
+            body.policy_section,
+            db.now(),
+            claim_id,
+        ),
+    )
+    return _claim_detail(conn, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/sign-off", operation_id="sign_off_claim")
+def sign_off_claim(claim_id: str, conn: Database) -> ClaimDetail:
+    """Record a handler's sign-off on a claim waiting for it."""
+    row = _claim_row(conn, claim_id)
+    if row["status"] != "waiting_for_signoff":
+        raise HTTPException(status_code=409, detail="Claim is not waiting for sign-off")
+    if row["signed_off_at"] is not None:
+        raise HTTPException(status_code=409, detail="Claim is already signed off")
+    conn.execute(
+        "UPDATE claims SET signed_off_at = ? WHERE claim_id = ?",
+        (db.now(), claim_id),
+    )
+    return _claim_detail(conn, claim_id)
+
+
+@app.post("/api/claims/{claim_id}/pay", operation_id="pay_claim")
+def pay_claim(claim_id: str, body: PaymentIn, conn: Database) -> PaymentOut:
+    """Pay an approved claim, enforcing the payout approval limit."""
+    row = _claim_row(conn, claim_id)
+    if body.amount <= 0:
+        raise HTTPException(status_code=422, detail="Payment amount must be positive")
+    if row["decision"] != "approve":
+        raise HTTPException(status_code=409, detail="Claim is not approved")
+    paid = conn.execute(
+        "SELECT count(*) FROM payments WHERE claim_id = ?", (claim_id,)
+    ).fetchone()[0]
+    if paid:
+        raise HTTPException(status_code=409, detail="Claim is already paid")
+    if body.amount > row["payout"]:
+        raise HTTPException(status_code=409, detail="Amount exceeds approved payout")
+    limit = conn.execute(
+        "SELECT payout_approval_limit FROM company WHERE id = 1"
+    ).fetchone()["payout_approval_limit"]
+    if body.amount > limit and row["signed_off_at"] is None:
+        raise HTTPException(
+            status_code=409,
+            detail="Payment over the approval limit needs a handler's sign-off",
+        )
+    paid_at = db.now()
+    conn.execute(
+        "INSERT INTO payments (claim_id, amount, paid_at) VALUES (?, ?, ?)",
+        (claim_id, body.amount, paid_at),
+    )
+    conn.execute("UPDATE claims SET status = 'decided' WHERE claim_id = ?", (claim_id,))
+    return PaymentOut(amount=body.amount, paid_at=paid_at)

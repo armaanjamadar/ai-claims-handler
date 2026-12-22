@@ -128,4 +128,4 @@ def test_openapi_conventions(client):
                 name = ref.rsplit("/", 1)[-1]
                 body_schema = schema["components"]["schemas"][name]
                 assert set(body_schema["properties"]) == set(body_schema["required"])
-    assert operations == 5
+    assert operations == 10

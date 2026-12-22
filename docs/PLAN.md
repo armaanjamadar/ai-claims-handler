@@ -40,12 +40,12 @@ Why: the payment rule is enforced by the system, not by the prompt, so an over-l
 
 Success criteria:
 
-- [ ] On a fresh database, `POST /api/claims/CLM-1001/start` returns `in_progress`, and adding two steps returns them in order in `GET /api/claims/CLM-1001`
-- [ ] Approving a claim with payout 1250.00 returns `waiting_for_signoff`; `POST /pay` with 1250.00 returns 409 and the claim shows no payment and no paid amount
-- [ ] Calling `POST /sign-off` then `POST /pay` with 1250.00 returns 200 and records the payment; a second `POST /pay` returns 409
-- [ ] Approving with payout 420.00 sets `decided`, and `POST /pay` with 420.00 succeeds without sign-off
-- [ ] Paying a `decline` or `refer` claim returns 409; paying 0, a negative amount or more than the approved payout is rejected
-- [ ] Tests cover every guard and the 80% coverage threshold still passes with `npm run check:python`
+- [x] On a fresh database, `POST /api/claims/CLM-1001/start` returns `in_progress`, and adding two steps returns them in order in `GET /api/claims/CLM-1001`
+- [x] Approving a claim with payout 1250.00 returns `waiting_for_signoff`; `POST /pay` with 1250.00 returns 409 and the claim shows no payment and no paid amount
+- [x] Calling `POST /sign-off` then `POST /pay` with 1250.00 returns 200 and records the payment; a second `POST /pay` returns 409
+- [x] Approving with payout 420.00 sets `decided`, and `POST /pay` with 420.00 succeeds without sign-off
+- [x] Paying a `decline` or `refer` claim returns 409; paying 0, a negative amount or more than the approved payout is rejected
+- [x] Tests cover every guard and the 80% coverage threshold still passes with `npm run check:python`
 
 ## Phase 3: The agent
 
