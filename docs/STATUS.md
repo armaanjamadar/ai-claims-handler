@@ -1,10 +1,14 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The pilot is being built phase by phase. Update this file as you build.
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+## Run it
 
-Nothing of UnderCover is built yet. Update this file as you build.
+`npm run dev` starts the backend on port 8000 and the dashboard on port 5173.
+
+## What is built
+
+- `backend/`: SQLite seeded from `data/` (never `data/evals/`, `data/security/` or the claims manual), with the queue, full claim detail, policy wording and the agent's instructions.
+- `agent/`: the hello-world skeleton so far.
+- `dashboard/`: one page that shows whether the backend is up.
+- `e2e/`: one test of that page.
