@@ -102,11 +102,15 @@ def test_no_forbidden_data_sources():
         path
         for folder in ("backend", "agent")
         for path in (ROOT / folder).rglob("*.py")
-        if "tests" not in path.parts and path.name != "test_seed.py"
+        if "tests" not in path.parts
+        and path.name not in ("test_seed.py", "evaluate.py")
     ]
     combined = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
     for forbidden in ("evals", "security", "claims_manual"):
         assert forbidden not in combined
+    evaluator = (ROOT / "agent" / "evaluate.py").read_text(encoding="utf-8")
+    assert "data" in evaluator
+    assert "evals" in evaluator
     agent_source = (ROOT / "agent" / "main.py").read_text(encoding="utf-8")
     assert "open(" not in agent_source
     assert "Path(" not in agent_source

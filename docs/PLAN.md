@@ -109,9 +109,9 @@ Why: the pilot's goal is accuracy compared with handlers, and the check has to l
 
 Success criteria:
 
-- [ ] Playwright tests pass against the isolated database without calling a model
-- [ ] `npm run check` passes in full (Python, TypeScript and end-to-end)
-- [ ] `uv run -m agent CLM-1001` and `uv run -m agent` work as documented and appear in `docs/STATUS.md` with `npm run dev`
-- [ ] A full `uv run -m agent` run over the queue is scored with `uv run -m agent.evaluate`, which prints decision and payout matches against the handlers' decisions
-- [ ] The agent's decisions on the queue are reported with the score, and the steps show the agent is ready for review
-- [ ] Every phase is committed through the pre-commit hook, and nothing is pushed
+- [x] Playwright tests pass against the isolated database without calling a model
+- [x] `npm run check` passes in full (Python, TypeScript and end-to-end)
+- [x] `uv run -m agent CLM-1001` and `uv run -m agent` work as documented and appear in `docs/STATUS.md` with `npm run dev`
+- [x] A full `uv run -m agent` run over the queue is scored with `uv run -m agent.evaluate`, which prints decision and payout matches against the handlers' decisions
+- [x] The agent's decisions on the queue are reported with the score, and the steps show the agent is ready for review
+- [x] Every phase is committed through the pre-commit hook, and nothing is pushed
