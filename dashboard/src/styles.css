@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --page: #f0f4f5;
+  --page: #e3ecee;
   --panel: #ffffff;
   --ink: #073b4c;
   --muted: #4b6c78;
@@ -66,8 +66,10 @@ button {
 
 .tagline {
   margin: 0;
-  font-family: "Instrument Serif", serif;
-  font-size: 1.25rem;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 
@@ -229,29 +231,18 @@ code,
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 22px;
+  align-items: start;
 }
 
 .claim-grid .panel {
   margin-bottom: 0;
 }
 
-.claim-grid + .claim-grid,
-.claim-main + .claim-side {
-  margin-top: 0;
-}
-
+.claim-main,
 .claim-side {
   display: flex;
   flex-direction: column;
   gap: 22px;
-}
-
-.claim-grid .claim-main .panel {
-  margin-bottom: 22px;
-}
-
-.claim-grid + .claim-grid {
-  margin-top: 22px;
 }
 
 .facts {

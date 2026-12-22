@@ -11,6 +11,8 @@ class ClaimSummary(BaseModel):
     claim_type: str
     submitted_on: str
     amount_claimed: float
+    decision: str | None
+    payout: float | None
     status: str
 
 

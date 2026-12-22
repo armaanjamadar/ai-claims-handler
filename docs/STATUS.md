@@ -18,7 +18,7 @@ The backend reads `UNDERCOVER_DB` for its SQLite path, defaulting to `backend/un
 
 - `backend/`: SQLite seeded from `data/` (never `data/evals/`, `data/security/` or the claims manual), with the queue, full claim detail, policy wording and the agent's instructions. Claim workflow routes record steps, decisions, handler sign-off and payments, with payments over the $1,000 limit blocked until sign-off.
 - `agent/`: the UnderCover Agent, using LangChain `create_agent` on OpenRouter. Its tools map onto the backend API: read the claim, read the policy wording, record a decision and pay the approved payout. `run(claim_id, thread_id, llm=None)` works one claim; `agent/__main__.py` selects waiting claims in queue order. `agent/evaluate.py` is the only module that reads `data/evals/`.
-- `dashboard/`: React, Vite and TypeScript claims desk in the UnderCover brand: the queue with state badges, full claim detail with decision and agent steps, polling while a claim is open, a read-only agent instructions page, and a handler Sign off button on claims waiting for sign-off that records the sign-off and pays the approved payout. Light and dark modes follow the system setting.
+- `dashboard/`: React, Vite and TypeScript claims desk in the UnderCover brand: the queue with state badges and decision and payout columns, full claim detail with decision and agent steps, polling while a claim is open, a read-only agent instructions page, and a handler Sign off button on claims waiting for sign-off that records the sign-off and pays the approved payout. Light and dark modes follow the system setting.
 - `e2e/`: Playwright tests against an isolated, reseeded database covering the queue, claim detail, read-only instructions and the handler sign-off flow.
 
 ## Scoring

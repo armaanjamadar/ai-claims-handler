@@ -15,6 +15,8 @@ const summary: ClaimSummary = {
   claim_type: "trip_delay",
   submitted_on: "2026-06-24",
   amount_claimed: 420,
+  decision: "approve",
+  payout: 1250,
   status: "waiting_for_signoff",
 };
 
@@ -217,6 +219,10 @@ it("shows the queue and opens a claim in full", async () => {
   expect(screen.getByText("Maya Patel")).toBeDefined();
   expect(screen.getByText("Waiting for sign-off")).toBeDefined();
   expect(screen.getByText("$420.00")).toBeDefined();
+  expect(screen.getByRole("columnheader", { name: "Decision" })).toBeDefined();
+  expect(screen.getByRole("columnheader", { name: "Payout" })).toBeDefined();
+  expect(screen.getByText("Approve")).toBeDefined();
+  expect(screen.getByText("$1,250.00")).toBeDefined();
 
   fireEvent.click(screen.getByRole("button", { name: "CLM-1001" }));
   expect(await screen.findByText("Customer's story")).toBeDefined();
@@ -236,6 +242,15 @@ it("shows the queue and opens a claim in full", async () => {
 
   fireEvent.click(screen.getByRole("button", { name: "Back to queue" }));
   expect(await screen.findByText("Claims queue")).toBeDefined();
+});
+
+it("shows a dash for a claim with no decision or payout", async () => {
+  mockApi({
+    claims: [{ ...summary, decision: null, payout: null, status: "waiting" }],
+  });
+  render(<App />);
+  expect(await screen.findByText("CLM-1001")).toBeDefined();
+  expect(screen.getAllByText("—")).toHaveLength(2);
 });
 
 it("shows the agent instructions read only", async () => {

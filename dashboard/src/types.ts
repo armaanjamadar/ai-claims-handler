@@ -4,6 +4,8 @@ export interface ClaimSummary {
   claim_type: string;
   submitted_on: string;
   amount_claimed: number;
+  decision: string | null;
+  payout: number | null;
   status: string;
 }
 

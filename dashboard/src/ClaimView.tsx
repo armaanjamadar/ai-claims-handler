@@ -62,6 +62,7 @@ export function ClaimView({ claimId, onBack }: ClaimViewProps) {
       <div className="claim-grid">
         <div className="claim-main">
           <ClaimOverview claim={claim} />
+          <PolicyPanel claim={claim} />
         </div>
         <div className="claim-side">
           <DecisionPanel
@@ -71,11 +72,8 @@ export function ClaimView({ claimId, onBack }: ClaimViewProps) {
             }}
           />
           <StepsPanel steps={claim.steps} />
+          <CustomerPanel claim={claim} />
         </div>
-      </div>
-      <div className="claim-grid">
-        <PolicyPanel claim={claim} />
-        <CustomerPanel claim={claim} />
       </div>
     </>
   );

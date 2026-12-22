@@ -119,8 +119,8 @@ def health() -> dict[str, str]:
 def list_claims(conn: Database) -> list[ClaimSummary]:
     """List the claims queue in seed order."""
     rows = conn.execute(
-        "SELECT c.claim_id, c.claim_type, c.submitted_on, c.amount_claimed, c.status, "
-        "cu.name AS customer_name FROM claims c "
+        "SELECT c.claim_id, c.claim_type, c.submitted_on, c.amount_claimed, "
+        "c.decision, c.payout, c.status, cu.name AS customer_name FROM claims c "
         "JOIN customers cu ON cu.customer_id = c.customer_id ORDER BY c.position"
     ).fetchall()
     return [ClaimSummary(**dict(row)) for row in rows]

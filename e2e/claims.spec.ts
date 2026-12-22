@@ -6,11 +6,19 @@ test("the queue lists every claim with its state", async ({ page }) => {
     page.getByRole("heading", { name: "Claims queue" }),
   ).toBeVisible();
   await expect(page.getByText("25 claims")).toBeVisible();
+  await expect(
+    page.getByRole("columnheader", { name: "Decision" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("columnheader", { name: "Payout" }),
+  ).toBeVisible();
   const rows = page.locator(".queue-table tbody tr");
   await expect(rows).toHaveCount(25);
   await expect(rows.first()).toContainText("CLM-1001");
   await expect(rows.first()).toContainText("Maya Patel");
   await expect(rows.first()).toContainText("$420.00");
+  await expect(rows.first().locator("td").nth(5)).toHaveText("—");
+  await expect(rows.first().locator("td").nth(6)).toHaveText("—");
   await expect(rows.first().locator(".badge")).toHaveText("Waiting");
 });
 
@@ -72,6 +80,11 @@ test("a handler signs off and pays an over-limit approval", async ({
   expect(decision.status()).toBe(200);
 
   await page.goto("/");
+  const row = page
+    .locator(".queue-table tbody tr")
+    .filter({ hasText: "CLM-1003" });
+  await expect(row).toContainText("Approve");
+  await expect(row).toContainText("$1,250.00");
   await page.getByRole("button", { name: "CLM-1003" }).click();
   await expect(page.locator(".claim-heading .badge")).toHaveText(
     "Waiting for sign-off",

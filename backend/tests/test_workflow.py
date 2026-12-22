@@ -120,3 +120,12 @@ def test_decision_guards(client):
     assert (
         client.post("/api/claims/CLM-9999/decision", json=DECISION).status_code == 404
     )
+
+
+def test_queue_includes_decision_and_payout(client):
+    assert _decide(client, "CLM-1001", payout=420.0).status_code == 200
+    claims = client.get("/api/claims").json()
+    assert claims[0]["decision"] == "approve"
+    assert claims[0]["payout"] == 420.0
+    assert claims[1]["decision"] is None
+    assert claims[1]["payout"] is None

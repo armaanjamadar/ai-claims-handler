@@ -58,6 +58,8 @@ def test_queue_order_and_status(client):
         "claim_type": "trip_delay",
         "submitted_on": "2026-06-24",
         "amount_claimed": 420.0,
+        "decision": None,
+        "payout": None,
         "status": "waiting",
     }
 
