@@ -16,6 +16,7 @@ test("the queue lists every claim with its state", async ({ page }) => {
   await expect(rows).toHaveCount(25);
   await expect(rows.first()).toContainText("CLM-1001");
   await expect(rows.first()).toContainText("Maya Patel");
+  await expect(rows.first()).toContainText("24/06/2026");
   await expect(rows.first()).toContainText("$420.00");
   await expect(rows.first().locator(".badge")).toHaveText("Waiting");
   await expect(rows.first().locator("td").nth(6)).toHaveText("—");

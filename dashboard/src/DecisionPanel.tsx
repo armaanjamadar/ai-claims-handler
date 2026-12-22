@@ -1,4 +1,4 @@
-import { formatLabel, formatMoney } from "./format";
+import { formatDateTime, formatLabel, formatMoney } from "./format";
 import { SignOffButton } from "./SignOffButton";
 import type { ClaimDetail } from "./types";
 
@@ -12,7 +12,7 @@ export function DecisionPanel({ claim, onSignedOff }: DecisionPanelProps) {
 
   let paymentStatus: string;
   if (payment) {
-    paymentStatus = `Paid ${formatMoney(payment.amount)} on ${payment.paid_at}`;
+    paymentStatus = `Paid ${formatMoney(payment.amount)} on ${formatDateTime(payment.paid_at)}`;
   } else if (claim.status === "waiting_for_signoff") {
     paymentStatus = "Payment pending: waiting for a handler's sign-off";
   } else if (decision?.decision === "approve") {
@@ -42,7 +42,7 @@ export function DecisionPanel({ claim, onSignedOff }: DecisionPanelProps) {
             <dt>Policy section</dt>
             <dd>{decision.policy_section}</dd>
             <dt>Decided</dt>
-            <dd>{decision.decided_at}</dd>
+            <dd>{formatDateTime(decision.decided_at)}</dd>
           </dl>
         </>
       )}

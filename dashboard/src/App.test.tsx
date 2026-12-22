@@ -218,6 +218,7 @@ it("shows the queue and opens a claim in full", async () => {
   expect(await screen.findByText("CLM-1001")).toBeDefined();
   expect(screen.getByText("Maya Patel")).toBeDefined();
   expect(screen.getByText("Waiting for sign-off")).toBeDefined();
+  expect(screen.getByText("24/06/2026")).toBeDefined();
   expect(screen.getByText("$420.00")).toBeDefined();
   expect(screen.getByRole("columnheader", { name: "Decision" })).toBeDefined();
   expect(screen.getByRole("columnheader", { name: "Payout" })).toBeDefined();
@@ -230,14 +231,20 @@ it("shows the queue and opens a claim in full", async () => {
   fireEvent.click(screen.getByRole("button", { name: "CLM-1001" }));
   expect(await screen.findByText("Customer's story")).toBeDefined();
   expect(screen.getByText(claim.story)).toBeDefined();
+  expect(screen.getByText(/Incident 18\/06\/2026/)).toBeDefined();
+  expect(screen.getByText(/10\/06\/2026 to 18\/06\/2026/)).toBeDefined();
   expect(screen.getByText("Meridian Air cancellation notice")).toBeDefined();
   expect(screen.getByText("UnderCover Premium")).toBeDefined();
+  expect(screen.getByText("11/04/2023")).toBeDefined();
   expect(screen.getByText("CLM-0412")).toBeDefined();
+  expect(screen.getByText(/19\/08\/2024/)).toBeDefined();
   expect(
     screen.getByText("Hotel 245 + meals 95 = 1250 after limits."),
   ).toBeDefined();
+  expect(screen.getByText("22/12/2026 10:00:00")).toBeDefined();
   expect(screen.getByText("Section 3. Trip Delay")).toBeDefined();
   expect(screen.getByText("Read claim CLM-1001")).toBeDefined();
+  expect(screen.getByText("22/12/2026 09:59:00")).toBeDefined();
   expect(screen.getByText("$1,250.00")).toBeDefined();
   expect(
     screen.getByText("Payment pending: waiting for a handler's sign-off"),
@@ -343,7 +350,7 @@ it("signs off and pays in order, with loading and paid states", async () => {
     await Promise.resolve();
   });
   expect(
-    await screen.findByText("Paid $1,250.00 on 2026-12-22T11:00:00+00:00"),
+    await screen.findByText("Paid $1,250.00 on 22/12/2026 11:00:00"),
   ).toBeDefined();
   expect(screen.getByText("Decided", { selector: ".badge" })).toBeDefined();
   expect(calls).toEqual(["sign-off", '{"amount":1250}']);
@@ -383,7 +390,7 @@ it("hides the sign-off button on a decided claim", async () => {
   render(<App />);
   fireEvent.click(await screen.findByRole("button", { name: "CLM-1001" }));
   expect(
-    await screen.findByText("Paid $1,250.00 on 2026-12-22T11:00:00+00:00"),
+    await screen.findByText("Paid $1,250.00 on 22/12/2026 11:00:00"),
   ).toBeDefined();
   expect(screen.queryByRole("button", { name: "Sign off" })).toBeNull();
 });

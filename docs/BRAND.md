@@ -35,4 +35,4 @@ Panels are rounded with no outline. Sea Green and Marigold are too bright for sm
 
 ## Tone
 
-Plain business English in US spelling. Short labels, no jargon and no exclamation marks. Money is in US dollars, such as $1,250.00.
+Plain business English in US spelling. Short labels, no jargon and no exclamation marks. Money is in US dollars, such as $1,250.00. Dates are DD/MM/YYYY; timestamps are DD/MM/YYYY HH:MM:SS.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchClaims } from "./api";
-import { formatLabel, formatMoney } from "./format";
+import { formatDate, formatLabel, formatMoney } from "./format";
 import { StatusBadge } from "./StatusBadge";
 import type { ClaimSummary } from "./types";
 
@@ -62,7 +62,7 @@ export function Queue({ onOpenClaim }: QueueProps) {
               </td>
               <td>{claim.customer_name}</td>
               <td>{formatLabel(claim.claim_type)}</td>
-              <td>{claim.submitted_on}</td>
+              <td>{formatDate(claim.submitted_on)}</td>
               <td className="money">{formatMoney(claim.amount_claimed)}</td>
               <td>
                 <StatusBadge status={claim.status} />

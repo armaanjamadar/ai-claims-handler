@@ -1,3 +1,4 @@
+import { formatDateTime } from "./format";
 import type { ClaimStep } from "./types";
 
 export function StepsPanel({ steps }: { readonly steps: ClaimStep[] }) {
@@ -11,7 +12,7 @@ export function StepsPanel({ steps }: { readonly steps: ClaimStep[] }) {
           {steps.map((step, index) => (
             <li key={`${step.created_at}-${String(index)}`}>
               <span>{step.text}</span>
-              <time className="muted">{step.created_at}</time>
+              <time className="muted">{formatDateTime(step.created_at)}</time>
             </li>
           ))}
         </ol>

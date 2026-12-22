@@ -1,4 +1,4 @@
-import { formatLabel, formatMoney } from "./format";
+import { formatDate, formatLabel, formatMoney } from "./format";
 import type { ClaimDetail } from "./types";
 
 export function ClaimOverview({ claim }: { readonly claim: ClaimDetail }) {
@@ -8,7 +8,7 @@ export function ClaimOverview({ claim }: { readonly claim: ClaimDetail }) {
         <h3>Claim {claim.claim_id}</h3>
         <p className="muted">
           {claim.customer_name} · {formatLabel(claim.claim_type)} · Incident{" "}
-          {claim.incident_date} · {claim.incident_location}
+          {formatDate(claim.incident_date)} · {claim.incident_location}
         </p>
         <h4>Customer&apos;s story</h4>
         <p>{claim.story}</p>
@@ -67,11 +67,11 @@ export function PolicyPanel({ claim }: { readonly claim: ClaimDetail }) {
         <dt>Plan</dt>
         <dd>{plan.name}</dd>
         <dt>Purchased</dt>
-        <dd>{policy.purchased_on}</dd>
+        <dd>{formatDate(policy.purchased_on)}</dd>
         <dt>Trip</dt>
         <dd>
-          {policy.trip.destination}, {policy.trip.departs_on} to{" "}
-          {policy.trip.returns_on}
+          {policy.trip.destination}, {formatDate(policy.trip.departs_on)} to{" "}
+          {formatDate(policy.trip.returns_on)}
         </dd>
         <dt>Trip cost</dt>
         <dd className="money">{formatMoney(policy.trip.trip_cost)}</dd>
@@ -135,7 +135,7 @@ export function CustomerPanel({ claim }: { readonly claim: ClaimDetail }) {
           {customer.address.state} {customer.address.zip}
         </dd>
         <dt>Customer since</dt>
-        <dd>{customer.customer_since}</dd>
+        <dd>{formatDate(customer.customer_since)}</dd>
       </dl>
       <h4>Previous claims</h4>
       {customer.previous_claims.length === 0 ? (
@@ -144,7 +144,8 @@ export function CustomerPanel({ claim }: { readonly claim: ClaimDetail }) {
         <ul className="history">
           {customer.previous_claims.map((previous) => (
             <li key={previous.claim_id}>
-              <strong>{previous.claim_id}</strong> · {previous.filed_on} ·{" "}
+              <strong>{previous.claim_id}</strong> ·{" "}
+              {formatDate(previous.filed_on)} ·{" "}
               {formatLabel(previous.claim_type)} ·{" "}
               {formatLabel(previous.outcome)} ·{" "}
               {formatMoney(previous.amount_paid)}
