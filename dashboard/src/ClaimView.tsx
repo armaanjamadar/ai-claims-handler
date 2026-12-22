@@ -64,7 +64,12 @@ export function ClaimView({ claimId, onBack }: ClaimViewProps) {
           <ClaimOverview claim={claim} />
         </div>
         <div className="claim-side">
-          <DecisionPanel claim={claim} />
+          <DecisionPanel
+            claim={claim}
+            onSignedOff={(updated) => {
+              setClaim(updated);
+            }}
+          />
           <StepsPanel steps={claim.steps} />
         </div>
       </div>

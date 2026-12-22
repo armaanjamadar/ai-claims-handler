@@ -336,6 +336,28 @@ code,
   font-weight: 600;
 }
 
+.signoff {
+  margin-top: 16px;
+}
+
+.signoff-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  background: var(--sea);
+  color: var(--midnight);
+  font-weight: 700;
+}
+
+.signoff-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.signoff .error {
+  margin: 10px 0 0;
+}
+
 .steps li {
   display: flex;
   flex-direction: column;

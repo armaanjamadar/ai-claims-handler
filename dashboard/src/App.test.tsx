@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { ClaimDetail, ClaimSummary } from "./types";
@@ -154,6 +160,51 @@ function mockApi(
   return fetchMock;
 }
 
+function signOffApi(
+  options: {
+    readonly failSignOff?: boolean;
+    readonly gate?: Promise<void>;
+  } = {},
+) {
+  const calls: string[] = [];
+  let detail: ClaimDetail = claim;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = requestUrl(input);
+      const method = init?.method ?? "GET";
+      if (url === "/api/claims") return jsonResponse([summary]);
+      if (url === "/api/claims/CLM-1001" && method === "GET") {
+        return jsonResponse(detail);
+      }
+      if (url === "/api/claims/CLM-1001/sign-off") {
+        calls.push("sign-off");
+        if (options.gate) await options.gate;
+        if (options.failSignOff) {
+          return new Response(JSON.stringify({ detail: "Sign-off failed" }), {
+            status: 409,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return jsonResponse(detail);
+      }
+      if (url === "/api/claims/CLM-1001/pay") {
+        const body = init?.body as string;
+        calls.push(body);
+        const paid_at = "2026-12-22T11:00:00+00:00";
+        detail = {
+          ...detail,
+          status: "decided",
+          payment: { amount: 1250, paid_at },
+        };
+        return jsonResponse({ amount: 1250, paid_at });
+      }
+      return new Response("not found", { status: 404 });
+    }),
+  );
+  return { calls };
+}
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -252,4 +303,69 @@ it("shows errors when the API fails", async () => {
   expect(
     await screen.findByText(/Could not load the instructions/),
   ).toBeDefined();
+});
+
+it("signs off and pays in order, with loading and paid states", async () => {
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const { calls } = signOffApi({ gate });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "CLM-1001" }));
+  const button = await screen.findByRole("button", { name: "Sign off" });
+  expect(
+    screen.getByText("Payment pending: waiting for a handler's sign-off"),
+  ).toBeDefined();
+  fireEvent.click(button);
+  const busy = await screen.findByRole("button", { name: "Signing off..." });
+  expect((busy as HTMLButtonElement).disabled).toBe(true);
+  await act(async () => {
+    release();
+    await Promise.resolve();
+  });
+  expect(
+    await screen.findByText("Paid $1,250.00 on 2026-12-22T11:00:00+00:00"),
+  ).toBeDefined();
+  expect(screen.getByText("Decided", { selector: ".badge" })).toBeDefined();
+  expect(calls).toEqual(["sign-off", '{"amount":1250}']);
+  expect(screen.queryByRole("button", { name: "Sign off" })).toBeNull();
+});
+
+it("shows an error when sign-off fails and keeps the button", async () => {
+  const { calls } = signOffApi({ failSignOff: true });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "CLM-1001" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Sign off" }));
+  expect(
+    await screen.findByText(/Request failed with status 409/),
+  ).toBeDefined();
+  expect(calls).toEqual(["sign-off"]);
+  expect(screen.getByRole("button", { name: "Sign off" })).toBeDefined();
+});
+
+it("hides the sign-off button on a decided claim", async () => {
+  const paid = {
+    ...claim,
+    status: "decided",
+    payment: { amount: 1250, paid_at: "2026-12-22T11:00:00+00:00" },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((input: RequestInfo | URL) => {
+      const url = requestUrl(input);
+      if (url === "/api/claims")
+        return Promise.resolve(jsonResponse([summary]));
+      if (url === "/api/claims/CLM-1001") {
+        return Promise.resolve(jsonResponse(paid));
+      }
+      return Promise.resolve(new Response("not found", { status: 404 }));
+    }),
+  );
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "CLM-1001" }));
+  expect(
+    await screen.findByText("Paid $1,250.00 on 2026-12-22T11:00:00+00:00"),
+  ).toBeDefined();
+  expect(screen.queryByRole("button", { name: "Sign off" })).toBeNull();
 });

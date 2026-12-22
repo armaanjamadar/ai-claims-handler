@@ -95,11 +95,11 @@ Why: the agent cannot release an over-limit payment, so the handler needs a way 
 
 Success criteria:
 
-- [ ] UI tests with mocked fetch cover the sign-off button, the two calls in order, success and failure states
-- [ ] Create an over-limit approval through the API, open the claim in the browser: it shows waiting for sign-off, payment pending and the Sign off button
-- [ ] Before sign-off, `POST /api/claims/{id}/pay` returns 409 and no payment is shown
-- [ ] Clicking Sign off records the payment, shows it as paid, moves the claim to decided and removes the button
-- [ ] `npm run check:ts` passes
+- [x] UI tests with mocked fetch cover the sign-off button, the two calls in order, success and failure states
+- [x] Create an over-limit approval through the API, open the claim in the browser: it shows waiting for sign-off, payment pending and the Sign off button
+- [x] Before sign-off, `POST /api/claims/{id}/pay` returns 409 and no payment is shown
+- [x] Clicking Sign off records the payment, shows it as paid, moves the claim to decided and removes the button
+- [x] `npm run check:ts` passes
 
 ## Phase 6: End-to-end tests, status and pilot trial
 
