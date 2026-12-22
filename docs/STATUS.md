@@ -12,13 +12,13 @@ Install with `uv sync` and `npm install`, and put `OPENROUTER_API_KEY` in `.env`
 - `uv run -m agent.evaluate` scores the backend's recorded decisions and payouts against `data/evals/decisions.json` while the backend is running.
 - `npm run check` runs ruff, pyright, pytest with coverage, Prettier, ESLint, tsc, vitest with coverage and the Playwright end-to-end tests.
 
-The backend reads `UNDERCOVER_DB` for its SQLite path, defaulting to `backend/undercover.db`. The end-to-end tests set it to `e2e/undercover-e2e.db`, and Playwright's global setup deletes that file so the database reseeds. Tests never call a model.
+The backend reads `UNDERCOVER_DB` for its SQLite path, defaulting to `backend/undercover.db`. The end-to-end tests set it to `e2e/undercover-e2e.db`, run the backend and dashboard on ports 8010 and 5174, and Playwright's global setup deletes that file so the database reseeds. Tests never call a model.
 
 ## What is built
 
 - `backend/`: SQLite seeded from `data/` (never `data/evals/`, `data/security/` or the claims manual), with the queue, full claim detail, policy wording and the agent's instructions. Claim workflow routes record steps, decisions, handler sign-off and payments, with payments over the $1,000 limit blocked until sign-off.
 - `agent/`: the UnderCover Agent, using LangChain `create_agent` on OpenRouter. Its tools map onto the backend API: read the claim, read the policy wording, record a decision and pay the approved payout. `run(claim_id, thread_id, llm=None)` works one claim; `agent/__main__.py` selects waiting claims in queue order. `agent/evaluate.py` is the only module that reads `data/evals/`.
-- `dashboard/`: React, Vite and TypeScript claims desk in the UnderCover brand: the queue with state badges and decision and payout columns, full claim detail with decision and agent steps, polling while a claim is open, a read-only agent instructions page, and a handler Sign off button on claims waiting for sign-off that records the sign-off and pays the approved payout. Light and dark modes follow the system setting.
+- `dashboard/`: React, Vite and TypeScript claims desk in the UnderCover brand: light `#E3ECEE` and dark `#04232E` backgrounds, Instrument Sans headings and body, and JetBrains Mono for money and identifiers. The queue shows state badges, decision chips, and decision and payout columns after State. Claim detail uses independently stacked two-column panels, with polling while a claim is open, a read-only agent instructions page, and a handler Sign off button on claims waiting for sign-off that records the sign-off and pays the approved payout. Light and dark modes follow the system setting.
 - `e2e/`: Playwright tests against an isolated, reseeded database covering the queue, claim detail, read-only instructions and the handler sign-off flow.
 
 ## Scoring

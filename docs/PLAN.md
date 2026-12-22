@@ -68,9 +68,9 @@ Success criteria:
 
 ## Phase 4: Dashboard for the claims team
 
-Replace the hello-world page with the React, Vite and TypeScript dashboard in the UnderCover brand: Instrument Sans, Instrument Serif and JetBrains Mono, the brand colors for the four claim states, white cards on `#F0F4F5` in light mode and black cards on `#04232E` in dark mode, rounded panels with no outlines.
+Replace the hello-world page with the React, Vite and TypeScript dashboard in the UnderCover brand: Instrument Sans and JetBrains Mono, the brand colors for the four claim states, white cards on `#E3ECEE` in light mode and black cards on `#04232E` in dark mode, rounded panels with no outlines.
 
-- Queue page: every claim with id, customer, type, amount and state badge, clicking through to the claim
+- Queue page: every claim with id, customer, type, submitted date, amount, state badge, decision chip and payout after State, clicking through to the claim
 - Claim page: the full claim, items and documents, policy and plan, customer history, the decision with payout, calculation, reason and policy section, payment status, and the agent's steps as a timeline
 - Agent instructions page: the instructions from `GET /api/instructions`, read-only
 - Poll while a claim is open so steps and status update while the agent works
