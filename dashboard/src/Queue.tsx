@@ -41,9 +41,9 @@ export function Queue({ onOpenClaim }: QueueProps) {
             <th>Type</th>
             <th>Submitted</th>
             <th>Claimed</th>
+            <th>State</th>
             <th>Decision</th>
             <th>Payout</th>
-            <th>State</th>
           </tr>
         </thead>
         <tbody>
@@ -64,12 +64,12 @@ export function Queue({ onOpenClaim }: QueueProps) {
               <td>{formatLabel(claim.claim_type)}</td>
               <td>{claim.submitted_on}</td>
               <td className="money">{formatMoney(claim.amount_claimed)}</td>
+              <td>
+                <StatusBadge status={claim.status} />
+              </td>
               <td>{claim.decision ? formatLabel(claim.decision) : "—"}</td>
               <td className="money">
                 {claim.payout === null ? "—" : formatMoney(claim.payout)}
-              </td>
-              <td>
-                <StatusBadge status={claim.status} />
               </td>
             </tr>
           ))}

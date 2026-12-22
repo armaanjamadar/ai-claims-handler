@@ -17,9 +17,9 @@ test("the queue lists every claim with its state", async ({ page }) => {
   await expect(rows.first()).toContainText("CLM-1001");
   await expect(rows.first()).toContainText("Maya Patel");
   await expect(rows.first()).toContainText("$420.00");
-  await expect(rows.first().locator("td").nth(5)).toHaveText("—");
-  await expect(rows.first().locator("td").nth(6)).toHaveText("—");
   await expect(rows.first().locator(".badge")).toHaveText("Waiting");
+  await expect(rows.first().locator("td").nth(6)).toHaveText("—");
+  await expect(rows.first().locator("td").nth(7)).toHaveText("—");
 });
 
 test("a claim shows its story, items, documents, policy and history", async ({
