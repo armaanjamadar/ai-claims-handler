@@ -170,7 +170,8 @@ code,
   text-underline-offset: 3px;
 }
 
-.badge {
+.badge,
+.decision {
   display: inline-block;
   border-radius: 999px;
   padding: 4px 12px;
@@ -290,12 +291,6 @@ code,
   align-items: baseline;
   gap: 16px;
   margin: 0 0 14px;
-}
-
-.decision {
-  border-radius: 999px;
-  padding: 4px 14px;
-  font-weight: 700;
 }
 
 .decision-approve {

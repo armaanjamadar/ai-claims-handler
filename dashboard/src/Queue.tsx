@@ -67,7 +67,15 @@ export function Queue({ onOpenClaim }: QueueProps) {
               <td>
                 <StatusBadge status={claim.status} />
               </td>
-              <td>{claim.decision ? formatLabel(claim.decision) : "—"}</td>
+              <td>
+                {claim.decision ? (
+                  <span className={`decision decision-${claim.decision}`}>
+                    {formatLabel(claim.decision)}
+                  </span>
+                ) : (
+                  "—"
+                )}
+              </td>
               <td className="money">
                 {claim.payout === null ? "—" : formatMoney(claim.payout)}
               </td>

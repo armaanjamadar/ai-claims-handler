@@ -84,6 +84,8 @@ test("a handler signs off and pays an over-limit approval", async ({
     .locator(".queue-table tbody tr")
     .filter({ hasText: "CLM-1003" });
   await expect(row).toContainText("Approve");
+  await expect(row.locator(".decision")).toHaveText("Approve");
+  await expect(row.locator(".decision")).toHaveClass(/decision-approve/);
   await expect(row).toContainText("$1,250.00");
   await page.getByRole("button", { name: "CLM-1003" }).click();
   await expect(page.locator(".claim-heading .badge")).toHaveText(

@@ -222,6 +222,9 @@ it("shows the queue and opens a claim in full", async () => {
   expect(screen.getByRole("columnheader", { name: "Decision" })).toBeDefined();
   expect(screen.getByRole("columnheader", { name: "Payout" })).toBeDefined();
   expect(screen.getByText("Approve")).toBeDefined();
+  expect(screen.getByText("Approve").className).toBe(
+    "decision decision-approve",
+  );
   expect(screen.getByText("$1,250.00")).toBeDefined();
 
   fireEvent.click(screen.getByRole("button", { name: "CLM-1001" }));
