@@ -80,12 +80,12 @@ Why: this is what the team asked to see, and a read-only instructions view keeps
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes (Prettier, ESLint, tsc strict with no `any`, vitest with 80% coverage)
-- [ ] Using the Playwright MCP server against `npm run dev`: the queue shows all 25 claims with state badges in the brand colors
-- [ ] The claim page for CLM-1001 shows the story, items, documents, policy, plan and customer history
-- [ ] While the claim page is open, posting a step and a decision through the API makes the step and decision appear without a manual reload
-- [ ] The instructions page shows the full instructions with no editable fields or save button
-- [ ] Dark mode and light mode both render with the brand backgrounds and readable text
+- [x] `npm run check:ts` passes (Prettier, ESLint, tsc strict with no `any`, vitest with 80% coverage)
+- [x] Using the Playwright MCP server against `npm run dev`: the queue shows all 25 claims with state badges in the brand colors
+- [x] The claim page for CLM-1001 shows the story, items, documents, policy, plan and customer history
+- [x] While the claim page is open, posting a step and a decision through the API makes the step and decision appear without a manual reload
+- [x] The instructions page shows the full instructions with no editable fields or save button
+- [x] Dark mode and light mode both render with the brand backgrounds and readable text
 
 ## Phase 5: Handler sign-off in the dashboard
 
