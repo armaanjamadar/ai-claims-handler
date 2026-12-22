@@ -100,12 +100,16 @@ def test_policy_wording_and_instructions(client):
 def test_no_forbidden_data_sources():
     source_files = [
         path
-        for path in (ROOT / "backend").rglob("*.py")
+        for folder in ("backend", "agent")
+        for path in (ROOT / folder).rglob("*.py")
         if "tests" not in path.parts and path.name != "test_seed.py"
     ]
     combined = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
     for forbidden in ("evals", "security", "claims_manual"):
         assert forbidden not in combined
+    agent_source = (ROOT / "agent" / "main.py").read_text(encoding="utf-8")
+    assert "open(" not in agent_source
+    assert "Path(" not in agent_source
 
 
 def test_openapi_conventions(client):

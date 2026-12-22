@@ -60,11 +60,11 @@ Why: tools map one-to-one onto the backend API, so the agent never reads `data/`
 
 Success criteria:
 
-- [ ] Stub-model tests cover each tool, a full `run` with scripted tool calls, and the CLI selection of waiting claims in queue order; no test calls a model or the network
-- [ ] `npm run check:python` passes
-- [ ] With the backend and `OPENROUTER_API_KEY` set, `uv run -m agent CLM-1001` records a decision with calculation, reason and policy section, moves the status off `waiting`, and leaves ordered steps visible in `GET /api/claims/CLM-1001`
-- [ ] Running `uv run -m agent` works the remaining waiting claims in queue order and skips decided ones
-- [ ] A grep of `backend/` and `agent/` shows no reference to `data/evals`, and the agent code opens no data files
+- [x] Stub-model tests cover each tool, a full `run` with scripted tool calls, and the CLI selection of waiting claims in queue order; no test calls a model or the network
+- [x] `npm run check:python` passes
+- [x] With the backend and `OPENROUTER_API_KEY` set, `uv run -m agent CLM-1001` records a decision with calculation, reason and policy section, moves the status off `waiting`, and leaves ordered steps visible in `GET /api/claims/CLM-1001`
+- [x] Running `uv run -m agent` works the remaining waiting claims in queue order and skips decided ones
+- [x] A grep of `backend/` and `agent/` shows no reference to `data/evals`, and the agent code opens no data files
 
 ## Phase 4: Dashboard for the claims team
 

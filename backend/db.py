@@ -88,7 +88,7 @@ def db_path() -> Path:
 
 def connect() -> sqlite3.Connection:
     """Open a connection to the pilot database."""
-    conn = sqlite3.connect(db_path())
+    conn = sqlite3.connect(db_path(), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
