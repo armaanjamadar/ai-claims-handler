@@ -15,6 +15,7 @@ From Google Fonts:
 - **Tertiary**: Coral `#F78C6B`, Midnight text
 - **Information**: Cerulean `#118AB2`, white text
 - **Highlight or alert**: Raspberry `#EF476F`, white text
+- **Decline**: Red `#D32F2F`, white text
 - **Ink on light backgrounds**: Midnight `#073B4C`
 - **Ink on dark backgrounds**: Sea Mist `#CDD8DB`
 

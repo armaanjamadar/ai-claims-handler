@@ -10,6 +10,7 @@
   --coral: #f78c6b;
   --cerulean: #118ab2;
   --raspberry: #ef476f;
+  --red: #d32f2f;
   --midnight: #073b4c;
   --myth: #cdd8db;
   --code-bg: #eef4f5;
@@ -299,7 +300,7 @@ code,
 }
 
 .decision-decline {
-  background: var(--raspberry);
+  background: var(--red);
   color: #ffffff;
 }
 
